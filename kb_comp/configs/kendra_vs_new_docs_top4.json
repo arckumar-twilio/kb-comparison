@@ -1,0 +1,40 @@
+{
+  "knowledge_bases": [
+    {
+      "name": "hybrid_search",
+      "kb_type": "custom",
+      "base_url": "https://api-e2-ai-gateway.aws-otk-prod-general-use1-001.otk.twilioinfra.com/",
+      "retrieval_config": {
+        "top_k": 4,
+        "search_type": "hybrid",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": false,
+        "index_names": ["prod-wise-owl-twilio-docs"]
+      }
+    },
+    {
+      "name": "kendra",
+      "kb_type": "kendra",
+      "knowledge_base_id": "f4e85be3-d8ec-42e6-9a1f-ea97033c7287",
+      "region": "us-east-1",
+      "use_llama_index": true,
+      "s3_source": false,
+      "retrieval_config": {
+        "number_of_results": 4,
+        "search_type": "HYBRID",
+        "filter_key": "_data_source_id",
+        "filter_value": "768baf67-2cb3-47c8-8cc0-2d5798b3bb77"
+        
+      }
+    }
+  ],
+  
+  "test_data_path": "data/full_questions_dataset_v2.csv",
+  "output_dir": "results/full_top4_kendra_vs_new",
+  "max_workers": 1,
+  "timeout_seconds": 30,
+  "log_level": "INFO",
+  "save_individual_responses": true,
+  "calculate_advanced_metrics": true
+}

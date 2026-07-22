@@ -1,0 +1,68 @@
+{
+  "knowledge_bases": [
+    {
+      "name": "hybrid",
+      "kb_type": "custom",
+      "base_url": "https://api-e2-ai-gateway.aws-otk-prod-general-use1-001.otk.twilioinfra.com/",
+      "retrieval_config": {
+        "top_k": 30,
+        "search_type": "hybrid",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": false,
+        "index_names": ["prod-wise-owl-segment-com",
+                        "wise-owl-support-docs",
+                        "prod-wise-owl-twilio-com",
+                        "prod-wise-owl-twilio-docs",
+                        "prod-wise-owl-twilio-org"
+                      ]
+      }
+    },
+    {
+      "name": "semantic",
+      "kb_type": "custom",
+      "base_url": "https://api-e2-ai-gateway.aws-otk-prod-general-use1-001.otk.twilioinfra.com/",
+      "retrieval_config": {
+        "top_k": 30,
+        "search_type": "semantic",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": false,
+        "index_names": ["prod-wise-owl-segment-com",
+                        "wise-owl-support-docs",
+                        "prod-wise-owl-twilio-com",
+                        "prod-wise-owl-twilio-docs",
+                        "prod-wise-owl-twilio-org"
+                      ]
+      }
+    },
+    {
+      "name": "BM25",
+      "kb_type": "custom",
+      "base_url": "https://api-e2-ai-gateway.aws-otk-prod-general-use1-001.otk.twilioinfra.com/",
+      "retrieval_config": {
+        "top_k": 30,
+        "search_type": "BM25",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": false,
+       "index_names": ["prod-wise-owl-segment-com",
+                        "wise-owl-support-docs",
+                        "prod-wise-owl-twilio-com",
+                        "prod-wise-owl-twilio-docs",
+                        "prod-wise-owl-twilio-org"
+                      ]
+      }
+    }
+   
+  ],
+
+  
+  "test_data_path": "data/UAT_questions_v3_alex.csv",
+  "output_dir": "results/UAT_v3_top10_new_kb_different_search_types",
+  "max_workers": 1,
+  "timeout_seconds": 60,
+  "log_level": "INFO",
+  "save_individual_responses": true,
+  "calculate_advanced_metrics": true
+}

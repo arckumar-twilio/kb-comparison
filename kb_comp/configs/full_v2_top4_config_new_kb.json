@@ -1,0 +1,26 @@
+{
+  "knowledge_bases": [
+    {
+      "name": "custom_kb",
+      "kb_type": "custom",
+      "base_url": "http://0.0.0.0:8000",
+      "retrieval_config": {
+        "number_of_results": 4,
+        "top_k": 4,
+        "search_type": "hybrid",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": false,
+        "index_names": ["twilio-docs-aug15"]
+      }
+    }
+  ],
+  
+  "test_data_path": "data/full_questions_dataset_v2.csv",
+  "output_dir": "results/full_v2_top4_new_kb",
+  "max_workers": 5,
+  "timeout_seconds": 60,
+  "log_level": "INFO",
+  "save_individual_responses": true,
+  "calculate_advanced_metrics": true
+}

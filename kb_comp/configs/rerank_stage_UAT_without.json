@@ -1,0 +1,61 @@
+{
+  "knowledge_bases": [
+    {
+      "name": "dev_reranking_10",
+      "kb_type": "custom",
+      "base_url": "https://api-e2-ai-gateway.aws-otk-dev-general-use1-001.otk.twilioinfra.com/",
+      "retrieval_config": {
+        "top_k": 10,
+        "search_type": "hybrid",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": true,
+        "index_names": [
+                      "dev-wise-owl-twilio-customers",
+                      "dev-wise-owl-sendgrid-com",
+                      "dev-wise-owl-sendgrid-support",
+                      "dev-wise-owl-twilio-com",
+                      "dev-wise-owl-twilio-docs",
+                      "dev-wise-owl-twilio-org",
+                      "dev-wise-owl-segment-com",
+                      "dev-wise-owl-support-docs",
+                      "dev-wise-owl-gdrive",
+                      "dev-wise-owl-highspot"
+                      ]
+      }
+    },
+   {
+      "name": "stage_reranking_10",
+      "kb_type": "custom",
+      "base_url": "https://api-e2-ai-gateway.aws-otk-stage-general-use1-001.otk.twilioinfra.com/",
+      "retrieval_config": {
+        "top_k": 10,
+        "search_type": "hybrid",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": true,
+        "index_names": [
+                      "stage-wise-owl-twilio-customers",
+                      "stage-wise-owl-sendgrid-com",
+                      "stage-wise-owl-sendgrid-support",
+                      "stage-wise-owl-twilio-com",
+                      "stage-wise-owl-twilio-docs",
+                      "stage-wise-owl-twilio-org",
+                      "stage-wise-owl-segment-com",
+                      "stage-wise-owl-support-docs",
+                      "stage-wise-owl-gdrive",
+                      "stage-wise-owl-highspot"
+                      ]
+      }
+    }
+  ],
+  
+  "test_data_path": "data/combined_UAT_docs.csv",
+  "output_dir": "results/combined_UAT_docs",
+  "max_workers": 4,
+  "timeout_seconds": 30,
+  "log_level": "INFO",
+  "save_individual_responses": true,
+  "calculate_advanced_metrics": true
+}
+

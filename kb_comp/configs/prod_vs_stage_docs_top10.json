@@ -1,0 +1,38 @@
+{
+  "knowledge_bases": [
+    {
+      "name": "stage_hybrid_search30",
+      "kb_type": "custom",
+      "base_url": "https://api-e2-ai-gateway.aws-otk-stage-general-use1-001.otk.twilioinfra.com/",
+      "retrieval_config": {
+        "top_k": 30,
+        "search_type": "hybrid",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": false,
+        "index_names": ["stage-wise-owl-twilio-docs"]
+      }
+    },
+    {
+      "name": "prod_hybrid_search30",
+      "kb_type": "custom",
+      "base_url": "https://api-e2-ai-gateway.aws-otk-prod-general-use1-001.otk.twilioinfra.com/",
+      "retrieval_config": {
+        "top_k": 30,
+        "search_type": "hybrid",
+        "similarity_threshold": 0.7,
+        "include_raw_text": false,
+        "reranking": false,
+        "index_names": ["prod-wise-owl-twilio-docs"]
+      }
+    }
+  ],
+  
+  "test_data_path": "data/full_questions_dataset_v2_sample.csv",
+  "output_dir": "results/full_top10_prod_vs_stage",
+  "max_workers": 4,
+  "timeout_seconds": 30,
+  "log_level": "INFO",
+  "save_individual_responses": true,
+  "calculate_advanced_metrics": true
+}

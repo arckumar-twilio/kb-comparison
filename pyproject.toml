@@ -1,0 +1,48 @@
+[project]
+name = "os_poc"
+version = "0.1.0"
+description = "AWS OpenSearch Hybrid Search with Crawling"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+dependencies = [
+    "crawl4ai>=0.1.0",
+    "opensearch-py>=2.0.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "sentence-transformers>=2.2.0",
+    "boto3>=1.34.0",
+    "python-dotenv>=1.0.0",
+    "requests-aws4auth>=1.2.0",
+]
+requires-python = ">=3.8"
+readme = "README.md"
+license = { text = "MIT" }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.rye]
+managed = true
+dev-dependencies = [
+    "black>=23.0.0",
+    "isort>=5.10.0",
+    "mypy>=1.0.0",
+    "pytest>=7.0.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py38"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+multi_line_output = 3
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true 
